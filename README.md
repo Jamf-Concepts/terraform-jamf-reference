@@ -290,13 +290,17 @@ resource "jamfplatform_device_group" "test_machines" {
 Run a plan:
 
 ```bash
-terraform plan
+terraform plan -parallelism=1
 ```
+
+`-parallelism=1` makes Terraform send one request at a time. That keeps the
+load on the Jamf API low and avoids the errors it returns under concurrent
+requests. Pass the flag on each plan, apply and destroy.
 
 You should see `Plan: 1 to add`. Apply:
 
 ```bash
-terraform apply
+terraform apply -parallelism=1
 ```
 
 Type `yes` when prompted. Terraform creates the group in Jamf and records its
@@ -365,8 +369,8 @@ resource "jamfplatform_blueprints_blueprint" "software_update" {
   API values in HCL, not the UI labels.
 
 ```bash
-terraform plan
-terraform apply
+terraform plan -parallelism=1
+terraform apply -parallelism=1
 ```
 
 Plan should show `1 to add`. Verify the **Software Update Settings** blueprint
@@ -448,8 +452,8 @@ resource "jamfplatform_blueprints_blueprint" "safari_restrictions" {
   boundary.
 
 ```bash
-terraform plan
-terraform apply
+terraform plan -parallelism=1
+terraform apply -parallelism=1
 ```
 
 Plan should show `1 to add`. Verify the **Safari Restrictions** blueprint
@@ -483,8 +487,8 @@ output "available_baselines" {
 ```
 
 ```bash
-terraform plan
-terraform apply
+terraform plan -parallelism=1
+terraform apply -parallelism=1
 ```
 
 The output lists each available baseline with its ID, title, and rule count:
@@ -530,8 +534,8 @@ output "cis_lvl1_rules" {
   rules in the benchmark resource.
 
 ```bash
-terraform plan
-terraform apply
+terraform plan -parallelism=1
+terraform apply -parallelism=1
 ```
 
 The plan shows `1 to read` and `1 to add` (the output). After apply, the
@@ -602,8 +606,8 @@ resource "jamfplatform_cbengine_benchmark" "cis_lvl1" {
   output shows `-/+` for it. Read every `-/+` before you apply.
 
 ```bash
-terraform plan
-terraform apply
+terraform plan -parallelism=1
+terraform apply -parallelism=1
 ```
 
 Confirm the benchmark appears in the Jamf UI under Compliance
@@ -631,7 +635,7 @@ automatic_install_security_updates = "AlwaysOff"
 Run a plan:
 
 ```bash
-terraform plan
+terraform plan -parallelism=1
 ```
 
 Terraform shows a modification:
@@ -664,7 +668,7 @@ re-enable private browsing.
 Run a plan:
 
 ```bash
-terraform plan
+terraform plan -parallelism=1
 ```
 
 Terraform shows the `apple_declarations` payload diff and plans to restore the
@@ -748,7 +752,7 @@ fails with `unavailable provider`.
 Run plan with config generation:
 
 ```bash
-terraform plan -generate-config-out=generated.tf
+terraform plan -parallelism=1 -generate-config-out=generated.tf
 ```
 
 Terraform reads the live device group from the API and writes its full resource
@@ -765,7 +769,7 @@ Run apply to perform the import. Import blocks execute on apply, not plan:
 `-generate-config-out` reads the API and writes HCL without touching state.
 
 ```bash
-terraform apply
+terraform apply -parallelism=1
 ```
 
 Once apply completes, delete the import block from `imports.tf`.
@@ -773,7 +777,7 @@ Once apply completes, delete the import block from `imports.tf`.
 Run a final plan to confirm no changes:
 
 ```bash
-terraform plan
+terraform plan -parallelism=1
 ```
 
 A clean plan means the device group is under Terraform management.
@@ -791,7 +795,7 @@ import {
 ```
 
 ```bash
-terraform plan -generate-config-out=generated.tf
+terraform plan -parallelism=1 -generate-config-out=generated.tf
 ```
 
 Terraform generates the blueprint resource block. Copy the **whole** block into
@@ -817,7 +821,7 @@ device_groups = [jamfplatform_device_group.terraform_managed.id]
 Run apply to perform the import:
 
 ```bash
-terraform apply
+terraform apply -parallelism=1
 ```
 
 Once apply completes, delete the import block from `imports.tf`.
@@ -825,7 +829,7 @@ Once apply completes, delete the import block from `imports.tf`.
 Run a final plan to verify a clean result:
 
 ```bash
-terraform plan
+terraform plan -parallelism=1
 ```
 
 ---
@@ -900,7 +904,7 @@ export into a structured project is a copy rather than a rewrite.
 To remove everything Terraform created in your sandbox:
 
 ```bash
-terraform destroy
+terraform destroy -parallelism=1
 ```
 
 Terraform reads state and deletes each resource from the Platform API. Type `yes`
