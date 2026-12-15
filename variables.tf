@@ -701,3 +701,8 @@ variable "include_workbrew_api_role_client" {
   type    = bool
   default = false
 }
+
+variable "include_soar_posture_groups" {
+  type    = bool
+  default = false
+}
