@@ -33,7 +33,7 @@ locals {
 }
 
 ## Create Static Groups
-resource "jamfplatform_device_group" "soar_posture" {
+resource "jamfplatform_device_group" "group_soar_posture" {
   provider    = jamfplatform.jpro
   for_each    = local.soar_posture_groups
   name        = each.value

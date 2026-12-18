@@ -14,6 +14,10 @@ Running this will:
 
 It does not create any policy. Scope your own one-off policy to each group that you want the posture workflow to fix. Use a policy and not a configuration profile, because the app empties every `Jamf SOAR - ` group once a day.
 
+## Scope and testing
+
+The groups are created empty and nothing is scoped to them, so applying this module changes no device. To test it, apply it and check that the eight groups exist in Jamf Pro with no members. To remove them again, run `terraform destroy` with the same variables; the integration also needs Device groups: Delete.
+
 ## Notes
 
 - **Names must stay exact.** The SOAR posture workflow finds a group by its exact name. If a group is missing, the workflow fails on the first Mac it handles.
@@ -22,13 +26,13 @@ It does not create any policy. Scope your own one-off policy to each group that 
 
 ## Permissions
 
-Create the Jamf Account integration that runs this module with:
+The Jamf Account integration that runs this module needs:
 
-| Category  | Permission    | Actions                      |
-| --------- | ------------- | ---------------------------- |
-| Inventory | Device groups | Create, Read, Update, Delete |
+| Category | Permission | Actions | Why |
+| -------- | ---------- | ------- | --- |
+| Inventory | Device groups | Create, Read, Update, Delete | Create the groups. Read returns each group's ID. Delete lets a failed run clean up. |
 
-Read access is also what lets the provider return the numeric Jamf Pro ID of each group. Jamf lists device groups under Platform environment scope. Check the provider documentation for the scopes it accepts before using any other level.
+**Scope level.** Jamf lists device groups under Platform environment scope, and the provider's own docs say only Blueprints, Compliance Benchmarks and AI Governance require a Platform environment. The provider also accepts a Tenant-level integration through `tenant_id`. The root `providers.tf` sets whichever of `jamfplatform_environment_id` or `jamfplatform_tenant_id` is non-empty. A Tenant-level integration has been used to create all eight groups, once Device groups: Create was ticked.
 
 ## Source of the names
 

@@ -26,9 +26,16 @@ variable "jamfplatform_client_secret" {
   sensitive = true
 }
 
-variable "jamfplatform_environment_id" {
-  description = "The Platform environment the integration targets."
+variable "jamfplatform_tenant_id" {
+  description = "The tenant a Tenant-level integration targets. Set this or jamfplatform_environment_id, not both."
   type        = string
+  default     = ""
+}
+
+variable "jamfplatform_environment_id" {
+  description = "The Platform environment a Platform-environment integration targets."
+  type        = string
+  default     = ""
 }
 
 provider "jamfplatform" {
@@ -36,7 +43,8 @@ provider "jamfplatform" {
   base_url       = var.jamfplatform_base_url
   client_id      = var.jamfplatform_client_id
   client_secret  = var.jamfplatform_client_secret
-  environment_id = var.jamfplatform_environment_id
+  tenant_id      = var.jamfplatform_tenant_id != "" ? var.jamfplatform_tenant_id : null
+  environment_id = var.jamfplatform_environment_id != "" ? var.jamfplatform_environment_id : null
 }
 
 module "soar_posture_groups" {
