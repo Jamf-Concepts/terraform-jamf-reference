@@ -16,8 +16,15 @@ variable "jamfplatform_client_secret" {
 }
 
 variable "jamfplatform_environment_id" {
-  description = "Environment UUID from account.jamf.com Integration details panel."
+  description = "Platform environment UUID from the integration's level details in account.jamf.com. Leave empty for a Tenant-level integration and set jamfplatform_tenant_id instead."
   type        = string
+  default     = ""
+}
+
+variable "jamfplatform_tenant_id" {
+  description = "Tenant UUID for a Tenant-level integration. Set exactly one of jamfplatform_environment_id or jamfplatform_tenant_id."
+  type        = string
+  default     = ""
 }
 
 variable "jamfpro_instance_url" {
@@ -698,6 +705,11 @@ variable "include_workbrew" {
 }
 
 variable "include_workbrew_api_role_client" {
+  type    = bool
+  default = false
+}
+
+variable "include_soar_posture_groups" {
   type    = bool
   default = false
 }

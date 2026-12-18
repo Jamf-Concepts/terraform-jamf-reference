@@ -172,6 +172,15 @@ options:
     display_name: Enforce & Escrow FileVault 2
     display_desc: For managed computers, configure the necessary capabilities including Configuration Profile, Script, and Policy to enable and enforce FileVault 2 and make certain that the recovery key is escrowed by Jamf.
 
+  - key: include_soar_posture_groups
+    type: <boolean>
+    presence: optional
+    module_name: module.management-macOS-soar-posture-groups
+    required_provider: jpro
+    category: Security
+    display_name: Create CrowdStrike SOAR Posture Groups
+    display_desc: Creates the eight static computer groups that the Jamf Connector for Falcon Fusion SOAR Actions uses for its posture response. The app manages their membership. Scope your own one-off policy to each group to fix the setting.
+
   ## Jamf Protect Onboarder Modules
   - key: include_jamf_protect_trial_kickstart
     type: <boolean>

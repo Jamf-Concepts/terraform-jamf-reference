@@ -482,3 +482,11 @@ module "network-security-jamf-pro-zero-trust-network-access-and-network-threat-p
     jsc.jsc           = jsc.jsc
   }
 }
+
+module "management-macOS-soar-posture-groups" {
+  count  = var.include_soar_posture_groups == true ? 1 : 0
+  source = "./modules/management-macOS-soar-posture-groups"
+  providers = {
+    jamfplatform.jpro = jamfplatform.jpro
+  }
+}
